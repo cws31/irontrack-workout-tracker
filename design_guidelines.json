@@ -1,0 +1,130 @@
+{
+  "theme": "DARK",
+  "archetype": "Archetype 2 (Performance Pro)",
+  "vibe": "High energy, tactical minimalism, command-center focus, elite athleticism.",
+  "colors": {
+    "background": {
+      "default": "#0A0A0A",
+      "surface": "#111111",
+      "surface_elevated": "#1A1A1A",
+      "glass": "rgba(10, 10, 10, 0.6)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#888888",
+      "muted": "#555555",
+      "inverse": "#000000"
+    },
+    "brand": {
+      "primary": "#FF3B30",
+      "primary_hover": "#E0352B",
+      "secondary": "#007AFF",
+      "accent": "#FFD60A"
+    },
+    "status": {
+      "success": "#34C759",
+      "warning": "#FFD60A",
+      "error": "#FF3B30",
+      "info": "#32ADE6"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.1)",
+      "focus": "#FF3B30",
+      "hover": "rgba(255, 255, 255, 0.2)"
+    },
+    "tailwind_config_instructions": "Override shadcn dark mode colors to match these exact hex codes. Set --background to 0 0% 4% (#0A0A0A), --primary to 3 100% 59% (#FF3B30). Keep border radius minimal (var(--radius) = 0.25rem or 0)."
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Bebas Neue', sans-serif",
+      "body": "'Manrope', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "sizing": {
+      "h1": "text-5xl sm:text-6xl uppercase tracking-widest leading-none",
+      "h2": "text-3xl sm:text-4xl uppercase tracking-wider leading-none",
+      "h3": "text-xl sm:text-2xl uppercase tracking-wider",
+      "body": "text-base tracking-normal leading-relaxed",
+      "small": "text-sm text-gray-400",
+      "overline": "text-xs uppercase tracking-[0.2em] text-[#FF3B30]"
+    },
+    "rules": "Never use Inter for headings. Headings must feel heavy and athletic (uppercase, tight tracking). Body text must be extremely legible with looser tracking."
+  },
+  "layout": {
+    "spacing": {
+      "section": "py-24 sm:py-32",
+      "container": "px-6 sm:px-12 max-w-7xl mx-auto",
+      "grid_gap": "gap-4 sm:gap-6",
+      "component_padding": "p-6"
+    },
+    "grids": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-min. (The Control Room Grid). Widgets should span col-span-1 for summary, col-span-2 or 3 for charts.",
+      "marketing": "grid grid-cols-1 md:grid-cols-12 gap-8. (The Bento Tetris Grid)."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FF3B30] text-white uppercase tracking-widest font-heading rounded-none sm:rounded-sm px-8 py-4 hover:bg-[#E0352B] transition-colors focus:ring-2 focus:ring-[#FF3B30]/50",
+      "secondary": "bg-transparent border-2 border-white/20 text-white uppercase tracking-widest font-heading rounded-none sm:rounded-sm px-8 py-4 hover:bg-white/10 transition-colors",
+      "ghost": "bg-transparent text-gray-400 hover:text-white transition-colors"
+    },
+    "cards": {
+      "dashboard_widget": "bg-[#111111] border border-white/10 rounded-sm p-6 flex flex-col hover:border-white/20 transition-colors shadow-none",
+      "exercise_card": "group relative overflow-hidden bg-black border border-white/10 rounded-sm aspect-video. Use bg-gradient-to-t from-black/90 via-black/40 to-transparent for overlay text readability."
+    },
+    "inputs": {
+      "default": "bg-[#0A0A0A] border border-white/10 rounded-sm text-white placeholder-gray-600 focus:border-[#FF3B30] focus:ring-1 focus:ring-[#FF3B30]",
+      "labels": "text-xs uppercase tracking-widest text-gray-400 mb-2 block"
+    },
+    "navigation": {
+      "sidebar": "w-64 bg-[#0A0A0A] border-r border-white/10 h-screen sticky top-0 flex flex-col",
+      "topbar": "sticky top-0 z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/10 h-16 flex items-center px-6"
+    },
+    "charts": {
+      "style": "Sharp, glowing lines. No fill gradients under the line. Use #FF3B30 or #007AFF for stroke. Grid lines should be very faint rgba(255,255,255,0.05). Tooltips must be solid #111111 with 1px border."
+    }
+  },
+  "media": {
+    "images": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1770513649465-2c60c8039806?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxhdGhsZXRlJTIwd29ya2luZyUyMG91dCUyMGRhcmslMjBneW18ZW58MHx8fHwxNzc2MzEzOTM5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark gym interior, perfect for marketing hero overlay or login screen background"
+      },
+      "feature_strength": {
+        "url": "https://images.pexels.com/photos/5327531/pexels-photo-5327531.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Muscular man lifting weights for intense strength training"
+      },
+      "feature_endurance": {
+        "url": "https://images.pexels.com/photos/4752861/pexels-photo-4752861.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Endurance training with heavy ropes"
+      },
+      "category_cardio": {
+        "url": "https://images.unsplash.com/photo-1775225218390-34a8c5135110?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBydW5uaW5nJTIwZGFyayUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc2MzEzOTUyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Person running in dark environment"
+      },
+      "category_weights": {
+        "url": "https://images.unsplash.com/photo-1734630341082-0fec0e10126c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NjAzNDR8MHwxfHNlYXJjaHwxfHxkdW1iYmVsbHMlMjByYWNrJTIwZGFyayUyMGd5bXxlbnwwfHx8fDE3NzYzMTM5NTJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Dumbbell rack in dark gym"
+      }
+    },
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "installation": "yarn add @phosphor-icons/react",
+      "style": "Use 'weight=\"bold\"' or 'weight=\"fill\"' for sharp, technical appearance."
+    }
+  },
+  "interactions_and_motion": {
+    "hover": "Elements should have sharp, sudden transitions (150ms) rather than slow, soft fades. Changes in border color (white/10 to white/30) rather than heavy drop shadows.",
+    "active": "Scale down slightly (scale-95) to simulate a physical, tactile button press.",
+    "loading": "Use sharp, high-contrast indeterminate progress bars across the top of containers rather than soft spinning circles."
+  },
+  "instructions_to_main_agent": [
+    "1. Strictly enforce the DARK theme. Do not add a light mode toggle unless explicitly required by the user.",
+    "2. For Shadcn UI components, override the default border radii to 'rounded-sm' or 'rounded-none' for a sharper, more tactical look.",
+    "3. Use Bebas Neue or Anton for all H1, H2, and Button texts. Keep body text in Manrope or a highly legible sans.",
+    "4. For Dashboard grids, ensure 'h-full' on cards so rows align perfectly with zero jagged edges.",
+    "5. When placing text over images, strictly use gradient overlays (from-black/90 to-transparent) starting from the bottom.",
+    "6. Include 'data-testid' on ALL interactive elements (buttons, inputs, tabs, links) for testing compliance.",
+    "7. Never use 'transparent' header without a heavy backdrop-blur (e.g. backdrop-blur-xl bg-[#0A0A0A]/80) when content scrolls underneath."
+  ]
+}
