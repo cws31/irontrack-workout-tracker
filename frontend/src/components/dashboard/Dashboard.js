@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { statsApi } from '../../services/api';
+import { statsApi, streakApi } from '../../services/api';
 import { Barbell, Timer, Trophy, Fire, CalendarCheck } from '@phosphor-icons/react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Link } from 'react-router-dom';
@@ -22,10 +22,18 @@ function StatCard({ icon: Icon, label, value, color = '#FF3B30', testId }) {
 export default function Dashboard() {
   const { user } = useAuth();
   const [stats, setStats] = useState(null);
+  const [streak, setStreak] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    statsApi.getDashboard().then(res => { setStats(res.data.data); setLoading(false); }).catch(() => setLoading(false));
+    Promise.all([
+      statsApi.getDashboard(),
+      streakApi.getData().catch(() => ({ data: { data: { streak: { currentStreak: 0 } } } }))
+    ]).then(([sRes, strRes]) => {
+      setStats(sRes.data.data);
+      setStreak(strRes.data.data?.streak);
+      setLoading(false);
+    }).catch(() => setLoading(false));
   }, []);
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="w-full h-1 bg-[#111111] overflow-hidden"><div className="h-full bg-[#FF3B30] animate-pulse w-1/2" /></div></div>;
@@ -38,11 +46,23 @@ export default function Dashboard() {
         <p className="text-gray-500 mt-1">Here's your training overview</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         <StatCard icon={Barbell} label="Total Workouts" value={stats?.totalWorkouts || 0} color="#FF3B30" testId="stat-total-workouts" />
         <StatCard icon={CalendarCheck} label="This Week" value={stats?.weeklyWorkouts || 0} color="#007AFF" testId="stat-weekly-workouts" />
         <StatCard icon={Timer} label="Weekly Minutes" value={stats?.weeklyMinutes || 0} color="#34C759" testId="stat-weekly-minutes" />
         <StatCard icon={Trophy} label="Personal Records" value={stats?.personalRecords || 0} color="#FFD60A" testId="stat-personal-records" />
+        <Link to="/streaks" data-testid="streak-card-link" className="block">
+          <div className="bg-[#111111] border border-white/10 rounded-sm p-6 flex flex-col hover:border-[#FF3B30]/30 transition-colors h-full">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-sm flex items-center justify-center bg-[#FF3B30]/15">
+                <Fire weight="fill" size={22} className="text-[#FF3B30]" />
+              </div>
+              <span className="text-xs uppercase tracking-[0.2em] text-gray-400">Streak</span>
+            </div>
+            <span className="font-heading text-4xl tracking-wider text-[#FF3B30]">{streak?.currentStreak || 0}</span>
+            <span className="text-xs text-gray-500 mt-1">day streak</span>
+          </div>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

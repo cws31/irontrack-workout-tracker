@@ -73,4 +73,31 @@ public class StatsController {
 
         return ApiResponse.success(stats);
     }
+
+    @GetMapping("/calendar")
+    public ApiResponse<List<Map<String, Object>>> getCalendarData(
+            @RequestParam int year,
+            @RequestParam int month,
+            @AuthenticationPrincipal UserPrincipal userPrincipal) {
+
+        String userId = userPrincipal.getUser().getId();
+        LocalDate start = LocalDate.of(year, month, 1);
+        LocalDate end = start.plusMonths(1).minusDays(1);
+
+        List<Workout> workouts = workoutRepository.findByUserIdAndWorkoutDateBetween(userId, start, end);
+        List<Map<String, Object>> calendarData = new ArrayList<>();
+
+        for (Workout w : workouts) {
+            Map<String, Object> entry = new HashMap<>();
+            entry.put("id", w.getId());
+            entry.put("name", w.getName());
+            entry.put("date", w.getWorkoutDate().toString());
+            entry.put("duration", w.getDurationMinutes());
+            entry.put("status", w.getStatus().name());
+            entry.put("exerciseCount", w.getExercises() != null ? w.getExercises().size() : 0);
+            calendarData.add(entry);
+        }
+
+        return ApiResponse.success(calendarData);
+    }
 }

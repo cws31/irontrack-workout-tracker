@@ -19,6 +19,7 @@ public class WorkoutService {
 
     private final WorkoutRepository workoutRepository;
     private final PersonalRecordService personalRecordService;
+    private final StreakService streakService;
 
     @Transactional
     public Workout createWorkout(Workout workout, String userId) {
@@ -40,6 +41,9 @@ public class WorkoutService {
 
         if (saved.getStatus() == Workout.WorkoutStatus.COMPLETED) {
             personalRecordService.checkAndUpdateRecords(saved);
+            if (saved.getWorkoutDate() != null) {
+                streakService.updateStreakOnWorkout(userId, saved.getWorkoutDate());
+            }
         }
 
         return saved;

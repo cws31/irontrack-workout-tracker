@@ -229,6 +229,116 @@ class WorkoutTrackerAPITester:
             success, response = self.make_request('GET', 'personal-records', token=self.user_token)
             self.log_test("Get Personal Records", success, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
     
+    def test_streak_endpoints(self):
+        """Test streak and badge endpoints"""
+        print("\n🔥 Testing Streak & Badge Endpoints...")
+        
+        if self.user_token:
+            success, response = self.make_request('GET', 'streaks', token=self.user_token)
+            if success and hasattr(response, 'json'):
+                try:
+                    data = response.json()
+                    streak_data = data.get('data', {})
+                    has_streak = 'streak' in streak_data
+                    has_badges = 'badges' in streak_data
+                    self.log_test("Get Streak Data", has_streak, f"Streak data present: {has_streak}")
+                    self.log_test("Get Badge Data", has_badges, f"Badge data present: {has_badges}")
+                except:
+                    self.log_test("Get Streak Data", False, "Invalid JSON response")
+            else:
+                self.log_test("Get Streak Data", False, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+            
+            success, response = self.make_request('GET', 'streaks/badges', token=self.user_token)
+            self.log_test("Get Badges Only", success, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+    
+    def test_template_endpoints(self):
+        """Test workout template endpoints"""
+        print("\n📋 Testing Template Endpoints...")
+        
+        if not self.user_token:
+            print("⚠️ Skipping template tests - no user token")
+            return
+        
+        # Test get all templates
+        success, response = self.make_request('GET', 'templates', token=self.user_token)
+        self.log_test("Get All Templates", success, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+        
+        # Test create template
+        template_data = {
+            "name": f"Test Template {datetime.now().strftime('%H%M%S')}",
+            "description": "Test template description",
+            "estimatedDuration": 45,
+            "exercises": [
+                {
+                    "exerciseId": "test-exercise-id",
+                    "exerciseName": "Test Exercise",
+                    "targetSets": 3,
+                    "targetReps": 12,
+                    "targetWeight": 50.0,
+                    "sortOrder": 1,
+                    "notes": "Test notes"
+                }
+            ]
+        }
+        success, response = self.make_request('POST', 'templates', template_data, token=self.user_token, expected_status=201)
+        template_id = None
+        if success and hasattr(response, 'json'):
+            try:
+                data = response.json()
+                template_id = data.get('data', {}).get('id')
+                self.log_test("Create Template", True, f"Created template ID: {template_id}")
+            except:
+                self.log_test("Create Template", False, "Invalid JSON response")
+        else:
+            self.log_test("Create Template", False, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+        
+        # Test get template by ID
+        if template_id:
+            success, response = self.make_request('GET', f'templates/{template_id}', token=self.user_token)
+            self.log_test("Get Template by ID", success, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+            
+            # Test use template
+            success, response = self.make_request('POST', f'templates/{template_id}/use', token=self.user_token)
+            self.log_test("Use Template", success, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+            
+            # Test delete template
+            success, response = self.make_request('DELETE', f'templates/{template_id}', token=self.user_token)
+            self.log_test("Delete Template", success, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+    
+    def test_calendar_endpoints(self):
+        """Test calendar statistics endpoints"""
+        print("\n📅 Testing Calendar Endpoints...")
+        
+        if self.user_token:
+            # Test current month calendar data
+            current_date = datetime.now()
+            year = current_date.year
+            month = current_date.month
+            
+            success, response = self.make_request('GET', f'stats/calendar?year={year}&month={month}', token=self.user_token)
+            if success and hasattr(response, 'json'):
+                try:
+                    data = response.json()
+                    calendar_data = data.get('data', [])
+                    self.log_test("Get Calendar Data", True, f"Found {len(calendar_data)} calendar entries")
+                except:
+                    self.log_test("Get Calendar Data", False, "Invalid JSON response")
+            else:
+                self.log_test("Get Calendar Data", False, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+    
+    def test_google_oauth_endpoints(self):
+        """Test Google OAuth session exchange endpoint"""
+        print("\n🔐 Testing Google OAuth Endpoints...")
+        
+        # Test Google OAuth session exchange with dummy session ID
+        test_session_data = {"sessionId": "test-session-id-123"}
+        success, response = self.make_request('POST', 'auth/google/session', test_session_data, expected_status=400)
+        # We expect 400 for invalid session ID, which means the endpoint exists
+        if response.status_code == 400:
+            self.log_test("Google OAuth Session Endpoint", True, "Endpoint exists (returns 400 for invalid session)")
+        else:
+            self.log_test("Google OAuth Session Endpoint", False, f"Status: {response.status_code if hasattr(response, 'status_code') else response}")
+    
     def run_all_tests(self):
         """Run all API tests"""
         print("🚀 Starting Workout Tracker API Tests...")
@@ -240,6 +350,10 @@ class WorkoutTrackerAPITester:
         self.test_admin_endpoints()
         self.test_stats_endpoints()
         self.test_personal_records()
+        self.test_streak_endpoints()
+        self.test_template_endpoints()
+        self.test_calendar_endpoints()
+        self.test_google_oauth_endpoints()
         
         # Print summary
         print(f"\n📊 Test Summary:")

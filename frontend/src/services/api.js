@@ -25,6 +25,7 @@ api.interceptors.response.use(
 export const authApi = {
   login: (data) => api.post('/auth/login', data),
   register: (data) => api.post('/auth/register', data),
+  googleSession: (sessionId) => api.post('/auth/google/session', { sessionId }),
 };
 
 export const userApi = {
@@ -54,11 +55,26 @@ export const workoutApi = {
 
 export const statsApi = {
   getDashboard: () => api.get('/stats/dashboard'),
+  getCalendar: (year, month) => api.get(`/stats/calendar?year=${year}&month=${month}`),
 };
 
 export const prApi = {
   getAll: () => api.get('/personal-records'),
   getByExercise: (id) => api.get(`/personal-records/exercise/${id}`),
+};
+
+export const templateApi = {
+  getAll: () => api.get('/templates'),
+  getById: (id) => api.get(`/templates/${id}`),
+  create: (data) => api.post('/templates', data),
+  update: (id, data) => api.put(`/templates/${id}`, data),
+  delete: (id) => api.delete(`/templates/${id}`),
+  use: (id) => api.post(`/templates/${id}/use`),
+};
+
+export const streakApi = {
+  getData: () => api.get('/streaks'),
+  getBadges: () => api.get('/streaks/badges'),
 };
 
 export const adminApi = {

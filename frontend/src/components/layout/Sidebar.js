@@ -3,15 +3,19 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
   House, Barbell, ListChecks, ChartLineUp, Trophy,
-  UserCircle, GearSix, SignOut, CaretLeft, CaretRight, Users, ListBullets, ChartBar
+  UserCircle, SignOut, CaretLeft, CaretRight, Users, ListBullets, ChartBar,
+  CalendarCheck, Copy, Fire
 } from '@phosphor-icons/react';
 
 const userLinks = [
   { to: '/dashboard', label: 'Dashboard', icon: House },
   { to: '/workouts', label: 'Workouts', icon: Barbell },
+  { to: '/calendar', label: 'Calendar', icon: CalendarCheck },
   { to: '/exercises', label: 'Exercises', icon: ListChecks },
+  { to: '/templates', label: 'Templates', icon: Copy },
   { to: '/progress', label: 'Progress', icon: ChartLineUp },
   { to: '/records', label: 'Records', icon: Trophy },
+  { to: '/streaks', label: 'Streaks', icon: Fire },
   { to: '/profile', label: 'Profile', icon: UserCircle },
 ];
 
